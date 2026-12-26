@@ -6,7 +6,7 @@
     "core:default",
     {
       "identifier": "opener:allow-open-url",
-      "allow": [{ "url": "https://www.youtube.com/*" }, { "url": "https://www.mutopiaproject.org/*" }, { "url": "https://freepats.zenvoid.org/*" }, { "url": "https://creativecommons.org/licenses/*" }, { "url": "https://github.com/blueriderx/FirstDodo/releases/latest/download/FirstDodo-setup.exe" }, { "url": "https://policies.google.com/privacy" }, { "url": "https://buymeacoffee.com/blueriderxm" }, { "url": "mailto:blueridedmin@gmail.com" }]
+      "allow": [{ "url": "https://www.youtube.com/*" }, { "url": "https://www.mutopiaproject.org/*" }, { "url": "https://freepats.zenvoid.org/*" }, { "url": "https://creativecommons.org/licenses/*" }, { "url": "https://github.com/blueriderx/FirstDodo/releases/latest/download/FirstDodo-setup.exe" }, { "url": "https://github.com/blueriderx/FirstDodo/releases/latest/download/FirstDodo-mac.zip" }, { "url": "https://policies.google.com/privacy" }, { "url": "https://buymeacoffee.com/blueriderxm" }, { "url": "mailto:blueridedmin@gmail.com" }]
     }
   ]
 }

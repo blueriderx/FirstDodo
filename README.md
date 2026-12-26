@@ -37,6 +37,15 @@ RUSTFLAGS="--remap-path-prefix=$HOME=~" LC_ALL=en_US.UTF-8 PATH=/opt/homebrew/op
 - `LC_ALL`이 없으면 앱 이름의 한글 때문에 `makensis`가 `std::bad_alloc`으로 죽는다.
 - Mac에서는 실행해 볼 수 없으니 Windows PC에서 확인한다.
 
+### 공개할 Mac 앱 만들기
+
+키체인에 Developer ID 인증서가 있는 Mac에서 만든다. 공증은 하지 않아 처음 열 때 시스템 설정에서 허용해야 한다.
+
+```sh
+APPLE_SIGNING_IDENTITY="Developer ID Application" RUSTFLAGS="--remap-path-prefix=$HOME=~" npx tauri build --bundles app
+ditto -ck --keepParent "src-tauri/target/release/bundle/macos/도도 (FirstDodo).app" FirstDodo-mac.zip
+```
+
 ### iOS
 
 ```sh
@@ -94,7 +103,7 @@ Windows와 macOS에서는 같은 실행 파일을 `--vst-host`로 띄운 별도 
 - `vst_plugin.rs` VST3, `au.rs` Audio Unit
 - 고른 음색은 앱 데이터 폴더의 `vst/<번호>.state`에 저장된다. 같은 VST3도 Windows와 macOS의 번호가 다르다
 
-macOS에서 debug 빌드는 환경 변수 `DODO_VST3_DIR`의 폴더도 찾는다. 앱을 서명해 배포할 때(hardened runtime)는 다른 회사의 플러그인을 열 수 있게 `com.apple.security.cs.disable-library-validation` 권한을 넣어야 한다.
+macOS에서 debug 빌드는 환경 변수 `DODO_VST3_DIR`의 폴더도 찾는다. 앱을 서명해 배포할 때(hardened runtime)는 다른 회사의 플러그인을 열 수 있게 `com.apple.security.cs.disable-library-validation` 권한이 필요해 `src-tauri/Entitlements.plist`에 넣어 두었다.
 
 측정 도구 (Windows, `src-tauri`에서):
 
