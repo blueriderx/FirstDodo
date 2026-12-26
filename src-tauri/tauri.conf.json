@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "도도 (FirstDodo)",
+  "mainBinaryName": "FirstDodo",
+  "version": "1.0.0",
+  "identifier": "app.learnpiano.desktop",
+  "build": { "frontendDist": "../public" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "도도 (FirstDodo)",
+        "width": 1280,
+        "height": 900,
+        "visible": false,
+        "minWidth": 380,
+        "minHeight": 560,
+        "dragDropEnabled": false,
+        "additionalBrowserArgs": "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --autoplay-policy=no-user-gesture-required"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' https://www.youtube.com; frame-src https://www.youtube.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost https://www.youtube.com",
+      "dangerousDisableAssetCspModification": ["style-src"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Education",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "windows": { "wix": { "language": "ko-KR" }, "nsis": { "installerIcon": "icons/icon.ico", "languages": ["Korean", "English"] } },
+    "iOS": { "frameworks": ["AudioToolbox", "AVFAudio", "CoreAudio", "CoreMIDI"] }
+  }
+}

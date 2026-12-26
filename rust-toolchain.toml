@@ -1,0 +1,4 @@
+# Tauri 의존성이 Rust 1.97 이상을 요구한다. 전역 기본 버전과 상관없이 stable로 빌드한다.
+# Xcode의 iOS 빌드가 cargo를 이 폴더에서 부르므로 src-tauri가 아니라 여기에 둔다.
+[toolchain]
+channel = "stable"

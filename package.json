@@ -1,0 +1,17 @@
+{
+  "name": "first-dodo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "postbuild": "node tools/rename-installers.mjs",
+    "preview": "node tools/dev-server.mjs --open",
+    "test": "node --test",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.12.4"
+  }
+}

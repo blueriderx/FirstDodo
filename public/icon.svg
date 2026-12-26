@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <clipPath id="tile"><rect width="512" height="512" rx="108"/></clipPath>
+    <clipPath id="head"><path d="M20 420C24 344 74 316 76 232C76 132 130 78 200 78C268 78 306 120 306 178C306 240 274 266 274 306C274 344 322 360 328 420Z"/></clipPath>
+    <clipPath id="beak"><path d="M246 146C300 122 340 146 376 146C436 142 482 180 484 236C486 280 466 312 436 326C438 292 420 268 386 260C340 250 290 262 244 250Z"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="512" height="512" fill="#a8243c"/>
+    <!-- 머리 깃 -->
+    <path d="M142 108C106 98 90 72 94 42C120 48 140 62 152 82C154 56 168 38 194 30C204 54 200 80 186 100Z" fill="#8199a6"/>
+    <!-- 머리와 몸, 털 없는 밝은 얼굴 -->
+    <g clip-path="url(#head)">
+      <rect width="512" height="512" fill="#b3c3cc"/>
+      <path d="M320 90C240 84 172 124 172 186C172 244 220 276 320 280Z" fill="#f6eddc"/>
+    </g>
+    <!-- 길고 끝이 굽은 부리 -->
+    <path d="M240 242C290 258 350 254 410 280C376 306 292 300 240 272Z" fill="#cf9228"/>
+    <g clip-path="url(#beak)">
+      <rect x="230" y="110" width="270" height="230" fill="#f5c344"/>
+      <path d="M512 120H440C404 176 404 226 424 340H512Z" fill="#1b2226"/>
+    </g>
+    <!-- 눈 -->
+    <circle cx="214" cy="174" r="25" fill="#1b2226"/><circle cx="223" cy="165" r="8" fill="#fff"/>
+    <!-- 건반 -->
+    <rect y="384" width="512" height="128" fill="#fbfaf6"/>
+    <rect y="372" width="512" height="14" fill="#1b2226"/>
+    <path d="M123 384h10v128h-10zM251 384h10v128h-10zM379 384h10v128h-10z" fill="#1b2226"/>
+    <path d="M96 384h64v70h-64zM224 384h64v70h-64zM352 384h64v70h-64z" fill="#1b2226"/>
+  </g>
+</svg>

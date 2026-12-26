@@ -1,0 +1,56 @@
+[package]
+name = "first-dodo"
+version = "1.0.0"
+description = "도도 (FirstDodo)"
+edition = "2021"
+
+[lib]
+name = "first_dodo_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+serde_json = "1"
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+
+# 네이티브 MIDI 입력: Windows(WinMM), macOS·iOS(CoreMIDI), Linux(ALSA). Android는 지원하지 않는다.
+[target.'cfg(not(target_os = "android"))'.dependencies]
+midir = "0.11"
+
+# 창을 두 개 띄우면 서로 진도를 덮어쓰므로 하나만 실행한다
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-single-instance = "2"
+
+# VST3 음원 호스트 (Windows)
+[target.'cfg(windows)'.dependencies]
+vst3 = "0.3"
+windows = { version = "0.62", features = ["Win32_Devices_FunctionDiscovery", "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Media_Audio", "Win32_Media_Multimedia", "Win32_Security", "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_System_Diagnostics_Debug", "Win32_System_LibraryLoader", "Win32_System_Ole", "Win32_System_Performance", "Win32_System_Registry", "Win32_System_Threading", "Win32_System_Variant", "Win32_UI_HiDpi", "Win32_UI_Shell_PropertiesSystem", "Win32_UI_WindowsAndMessaging"] }
+
+# AU 악기와 CoreAudio 출력 (macOS·iOS). tauri가 쓰는 objc2 계열과 같은 판을 쓴다.
+[target.'cfg(any(target_os = "macos", target_os = "ios"))'.dependencies]
+block2 = "0.6"
+objc2 = "0.6"
+objc2-audio-toolbox = { version = "0.3.2", default-features = false, features = ["std", "block2", "objc2-core-foundation", "objc2-core-audio-types", "AUComponent", "AudioComponent", "AudioOutputUnit", "AudioUnitProperties", "MusicDevice"] }
+objc2-core-audio-types = { version = "0.3.2", default-features = false, features = ["std", "bitflags", "CoreAudioBaseTypes"] }
+objc2-core-foundation = { version = "0.3.2", default-features = false, features = ["std", "CFBundle", "CFData", "CFError", "CFNumber", "CFPropertyList", "CFRunLoop", "CFString", "CFURL", "CFArray"] }
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "block2", "NSBundle", "NSDate", "NSDictionary", "NSError", "NSNotification", "NSOperation", "NSProcessInfo", "NSRunLoop", "NSString", "NSURL", "NSGeometry", "NSObject", "NSValue", "NSArray", "NSSet", "NSEnumerator"] }
+
+# iOS: 앱 안에서 도는 음원, AVAudioSession, 음원 창(UIKit)
+[target.'cfg(target_os = "ios")'.dependencies]
+vst3 = "0.3"
+dispatch2 = "0.3"
+objc2-avf-audio = { version = "0.3.2", default-features = false, features = ["std", "AVAudioSession", "AVAudioSessionTypes", "AVAudioSessionRoute"] }
+objc2-ui-kit = { version = "0.3.2", default-features = false, features = ["std", "block2", "UIResponder", "UIApplication", "UIWindow", "UIView", "UIViewController", "UINavigationController", "UIBarButtonItem", "UIBarItem", "UIAction", "UIMenuElement", "UINavigationBar", "UIScene", "UIWindowScene"] }
+
+# macOS VST3와 음원 창
+[target.'cfg(target_os = "macos")'.dependencies]
+vst3 = "0.3"
+objc2-core-audio = { version = "0.3.2", default-features = false, features = ["std", "AudioHardware", "objc2-core-audio-types"] }
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "NSApplication", "NSResponder", "NSRunningApplication", "NSEvent", "NSMenu", "NSMenuItem", "NSWindow", "NSView", "NSScreen", "NSGraphics", "objc2-core-foundation", "libc"] }
+
+[profile.release]
+strip = true
+lto = "thin"

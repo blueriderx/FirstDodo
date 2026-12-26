@@ -1,0 +1,12 @@
+{
+  "identifier": "default",
+  "description": "주 창: 기본 이벤트, 유튜브·악보 출처 링크를 시스템 브라우저로 열기",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [{ "url": "https://www.youtube.com/*" }, { "url": "https://www.mutopiaproject.org/*" }, { "url": "https://freepats.zenvoid.org/*" }, { "url": "https://creativecommons.org/licenses/*" }]
+    }
+  ]
+}
