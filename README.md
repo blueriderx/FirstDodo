@@ -58,6 +58,7 @@ npx tauri ios build --debug --target aarch64-sim
 - `public/i18n.js`, `en.js` 화면 언어. 새 문구는 `T(...)`로 감싸고 `en.js`에 영어를 더한다 (빠지면 테스트가 실패한다)
 - `public/platform.js` 앱과 개발용 브라우저의 차이(저장, MIDI)
 - `src-tauri/src` 네이티브 MIDI(`midi.rs`)와 저장(`store.rs`)
+- `public/about.html`, `privacy.html` 앱 정보와 개인정보처리방침(설정 창 맨 아래에서 연다). 한국어와 영어가 한 파일에 있다. 저장하는 것이나 인터넷 연결이 바뀌면 `privacy.html`의 두 언어와 시행일을 함께 고친다. 바깥 링크를 더하면 `src-tauri/capabilities/default.json`에도 허용한다
 - `public/icon.svg` 앱 아이콘 원본. 고친 뒤 `npx tauri icon public/icon.svg`로 `src-tauri/icons`를 다시 만든다
 - `tools/collect-scores.mjs` 기본 악보 수집 (`--check`는 주소만 확인)
 - `tools/piano-samples.mjs` FreePats YDP 그랜드 SF2에서 `public/piano`를 만든다 (ffmpeg 필요). CC BY 3.0이라 설정 창의 출처 표기와 `public/piano/LICENSE.txt`를 지우지 않는다

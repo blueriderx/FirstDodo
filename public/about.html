@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>도도 정보 / About FirstDodo</title>
+<style>
+  body { font: 16px/1.7 system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; max-width: 46rem; margin: 0 auto; padding: calc(1.5rem + env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) 4rem max(1.25rem, env(safe-area-inset-left)); color: #222; background: #fff; word-break: keep-all; overflow-wrap: anywhere; }
+  .windowed body { padding-top: 4rem; } /* iPad에서 줄인 창의 창 단추 자리 */
+  h1 { font-size: 1.6rem; margin-bottom: .25rem; }
+  h2 { font-size: 1.2rem; margin-top: 2rem; }
+  nav a { margin-right: 1rem; }
+  ul { padding-left: 1.2rem; }
+  .qrs { display: flex; gap: 1.5rem; margin-top: .5rem; }
+  .qrs figure { margin: 0; text-align: center; font-size: .9rem; }
+  .qrs img { display: block; background: #fff; border-radius: 8px; }
+  .mobile .support { display: none; } /* 모바일 앱에서는 후원을 숨긴다(스토어 결제 정책) */
+  [data-lang=ko] #en, [data-lang=en] #ko { display: none; } /* 한 언어만 */
+  section { scroll-margin-top: 100vh; } /* #ko·#en은 언어만 고른다. 돌아가기 줄이 보이게 맨 위에 머문다 */
+</style>
+<script>
+  // 한 언어만 표시: #ko/#en(앱이 앱 언어로 넘김) → 없으면 브라우저 언어
+  const setLang = () => { const h = location.hash.slice(1), l = h === 'ko' || h === 'en' ? h : navigator.language.startsWith('ko') ? 'ko' : 'en'; document.documentElement.dataset.lang = l; document.documentElement.lang = l; };
+  setLang(); addEventListener('hashchange', setLang);
+  // iPadOS 웹뷰는 userAgent가 Macintosh로 나올 수 있어 터치로 가른다
+  if (/iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (navigator.userAgent.includes('Macintosh') && navigator.maxTouchPoints > 0)) document.documentElement.classList.add('mobile');
+</script>
+<script type="module" src="platform.js"></script><!-- 바깥 링크를 시스템 브라우저로 연다 -->
+</head>
+<body>
+<nav><a href="index.html">← 도도 (FirstDodo)</a><a href="#ko" lang="ko">한국어</a><a href="#en" lang="en">English</a></nav>
+
+<section id="ko" lang="ko">
+<h1>도도</h1>
+<p>마스터 키보드(MIDI)로 피아노를 처음부터 배우는 앱입니다. 건반 자리 찾기부터 양손 연주까지 차례로 배우고, 친 음과 박자를 바로 채점해 줍니다. 처음 보는 악보 읽기와 듣고 맞히기도 연습할 수 있고, 원하는 악보나 유튜브 영상을 가져와 칠 수 있습니다. 광고와 계정이 없고 개인정보를 수집하지 않으며, 유튜브 기능 말고는 인터넷 없이 동작합니다.</p>
+<p>가져올 수 있는 악보: MusicXML(musicxml, mxl, xml), MIDI(mid, midi, kar)</p>
+
+<h2>사용한 자료</h2>
+<ul>
+  <li>내장 피아노 소리: <a href="https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html" target="_blank">YDP Grand Piano</a> (Zenph Studios 녹음, FreePats 제작, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank">CC BY 3.0</a>). 길이와 음량, 음높이를 고쳐 썼습니다.</li>
+  <li>기본 악보: <a href="https://www.mutopiaproject.org/" target="_blank">Mutopia Project</a>의 퍼블릭 도메인 악보</li>
+</ul>
+
+<div class="support">
+<h2>☕ 커피 한 잔 후원하기</h2>
+<p>휴대폰 카메라로 찍어 주세요.</p>
+<div class="qrs"><figure><img src="kakao.jpg" width="180" height="180" alt="카카오페이 후원 QR 코드"><figcaption>카카오페이</figcaption></figure><figure><img src="toss.jpg" width="180" height="180" alt="토스 후원 QR 코드"><figcaption>토스</figcaption></figure></div>
+</div>
+
+<h2>개인정보처리방침</h2>
+<p><a href="privacy.html#ko">개인정보처리방침 보기</a> · 문의: <a href="mailto:blueridedmin@gmail.com" target="_blank">blueridedmin@gmail.com</a></p>
+</section>
+
+<section id="en" lang="en">
+<h1>FirstDodo</h1>
+<p>An app that teaches piano from the very beginning with a MIDI keyboard. You learn step by step, from finding the keys to playing with both hands, and every note and beat is scored right away. You can also practice sight-reading and playing by ear, or bring in scores and YouTube videos you want to play. No ads, no accounts, no data collection, and it works offline except for the YouTube features.</p>
+<p>Scores you can import: MusicXML (musicxml, mxl, xml), MIDI (mid, midi, kar)</p>
+
+<h2>Materials used</h2>
+<ul>
+  <li>Built-in piano sound: <a href="https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html" target="_blank">YDP Grand Piano</a> (recorded by Zenph Studios, produced by FreePats, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank">CC BY 3.0</a>). Length, volume and pitch were changed.</li>
+  <li>Built-in scores: public domain scores from the <a href="https://www.mutopiaproject.org/" target="_blank">Mutopia Project</a></li>
+</ul>
+
+<div class="support">
+<h2>☕ Support</h2>
+<p><a href="https://buymeacoffee.com/blueriderxm" target="_blank">Buy me a coffee</a></p>
+</div>
+
+<h2>Privacy policy</h2>
+<p><a href="privacy.html#en">Read the privacy policy</a> · Contact: <a href="mailto:blueridedmin@gmail.com" target="_blank">blueridedmin@gmail.com</a></p>
+</section>
+</body>
+</html>

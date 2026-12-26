@@ -334,7 +334,8 @@ function openSettings() {
   <p class="dim">${T('진도와 악보가 저장되는 곳: {0}. 다른 컴퓨터로 옮기거나 백업하려면 이 폴더를 복사하세요.', esc(dataDir))}</p>
   <p class="dim">${T('내장 피아노 소리: {0} (Zenph Studios 녹음, FreePats 제작, {1}). 길이와 음량, 음높이를 고쳐 썼습니다.',
     '<a href="https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html" target="_blank">YDP Grand Piano</a>',
-    '<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank">CC BY 3.0</a>')}</p>`;
+    '<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank">CC BY 3.0</a>')}</p>
+  <p class="dim"><a href="about.html#${lang}">${T('도도 정보')}</a> · <a href="privacy.html#${lang}">${T('개인정보처리방침')}</a></p>`;
   $('form', d).onsubmit = (e) => e.preventDefault();
   $('form', d).oninput = (e) => {
     const { name, value } = e.target;

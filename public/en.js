@@ -49,6 +49,8 @@ export const EN = {
   '이 브라우저는 MIDI 미지원': 'MIDI isn\'t supported in this browser',
   '연결 안 됨': 'Not connected',
   '도도': 'FirstDodo',
+  '도도 정보': 'About FirstDodo',
+  '개인정보처리방침': 'Privacy policy',
   '오늘': 'Today',
   '내 악보': 'My Scores',
   '자유 연주': 'Free Play',
