@@ -1,0 +1,29 @@
+# 앱에 든 정보·개인정보처리방침 페이지만 웹에 올린다: https://blueriderx.github.io/FirstDodo/
+name: pages
+on:
+  push:
+    branches: [main]
+    paths: [public/about.html, public/privacy.html, public/platform.js, public/*.jpg, .github/workflows/pages.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: pages
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          mkdir site
+          cp public/about.html public/privacy.html public/platform.js public/*.jpg site/
+          cp public/about.html site/index.html # 웹에는 앱 화면이 없어 첫 주소에서 정보 페이지를 보인다
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5

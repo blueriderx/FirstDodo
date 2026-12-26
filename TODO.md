@@ -29,8 +29,8 @@
 - 캐논 다음 묶음 "명곡으로 한 걸음 더": 브람스의 자장가(17마디), 미뉴에트(페촐트, 앞 16마디), 그린슬리브스(33마디, 6/8을 3/4으로 적음). 다장조·레 단조로 옮겨 화면 건반 두 옥타브 안에 넣음. 선율은 악보와 대조(위키백과의 자장가·그린슬리브스 악보, Mutopia의 퍼블릭 도메인 미뉴에트). 자장가와 그린슬리브스의 왼손, 세 곡의 손가락 번호는 새로 붙였고, 미뉴에트 왼손은 원곡을 쉽게 줄임. 브라우저와 iPhone SE에서 화면 확인. Mac 앱도 다시 빌드해 세 곡 악보 화면 확인. 귀로 듣거나 쳐 보지는 않음
 - 내장 피아노: FreePats YDP 그랜드 녹음 샘플(CC BY 3.0, 11.3MB). 세기 곡선은 기존 합성음과 같게, 조율은 443Hz 녹음을 440Hz로 내림
 - 확인할 때 알아 둘 것: Mac 앱을 `open -g`로 띄워 창이 다른 창 뒤에 완전히 가려지면 WebKit이 웹뷰를 쉬게 해 검은 빈 화면으로 캡처된다. 창이 보이면 바로 그려진다(앱 문제 아님)
-- 앱 정보·개인정보처리방침: Everyleaf와 같은 구성으로 만들어 앱 안에 넣음. 후원은 iPhone·iPad·Android에서 숨긴다. Mac 앱과 iPhone 17 시뮬레이터에서 확인. 스토어에 올리려면 방침의 공개 웹 주소가 따로 필요하다(저장소가 비공개라 GitHub Pages는 아직 없음)
-- GitHub 비공개 저장소: `blueriderx/FirstDodo`, 브랜치 `main`. 설치 파일(`src-tauri/target`)은 올리지 않는다
+- 앱 정보·개인정보처리방침: Everyleaf와 같은 구성으로 만들어 앱 안에 넣음. 후원은 iPhone·iPad·Android에서 숨긴다. Mac 앱과 iPhone 17 시뮬레이터에서 확인. 공개 주소는 https://blueriderx.github.io/FirstDodo/privacy.html (스토어 등록에 쓴다)
+- GitHub 공개 저장소: `blueriderx/FirstDodo`, 브랜치 `main`. 설치 파일(`src-tauri/target`)은 올리지 않는다
 - 작업 전 백업: `Work/backup/FirstDodo_20261226_before-mac-ios.zip`
 
 다음
