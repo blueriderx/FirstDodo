@@ -30,11 +30,11 @@
 - 내장 피아노: FreePats YDP 그랜드 녹음 샘플(CC BY 3.0, 11.3MB). 세기 곡선은 기존 합성음과 같게, 조율은 443Hz 녹음을 440Hz로 내림
 - 확인할 때 알아 둘 것: Mac 앱을 `open -g`로 띄워 창이 다른 창 뒤에 완전히 가려지면 WebKit이 웹뷰를 쉬게 해 검은 빈 화면으로 캡처된다. 창이 보이면 바로 그려진다(앱 문제 아님)
 - 앱 정보·개인정보처리방침: Everyleaf와 같은 구성으로 만들어 앱 안에 넣음. 후원은 iPhone·iPad·Android에서 숨긴다. Mac 앱과 iPhone 17 시뮬레이터에서 확인. 공개 주소는 https://blueriderx.github.io/FirstDodo/privacy.html (스토어 등록에 쓴다)
-- GitHub 공개 저장소: `blueriderx/FirstDodo`, 브랜치 `main`. 설치 파일(`src-tauri/target`)은 올리지 않는다
+- GitHub 공개 저장소: `blueriderx/FirstDodo`, 브랜치 `main`. Windows 설치 파일은 저장소가 아니라 Releases에 올린다(1.0.0 공개). 파일 이름을 `FirstDodo-setup.exe`로 바꿔 올려야 정보 페이지의 `releases/latest/download` 링크가 이어진다
 - 작업 전 백업: `Work/backup/FirstDodo_20261226_before-mac-ios.zip`
 
 다음
-- [ ] Windows PC에서 설치 파일을 깔아 화면·소리·MIDI·VST3·ASIO 확인. 최신 코드로 Mac에서 빌드했고(방법은 README) 실행은 아직 안 해 봄
+- [ ] Windows: Mac에서 빌드한 설치 파일을 사용자가 Windows에서 실행해 봄(2026-12-26). 소리·MIDI·VST3·ASIO를 각각 확인했는지는 적어 두지 않음
 - [ ] 실제 iPhone·iPad: 서명 팀을 정하고 지연, 전화 등으로 중단된 뒤 복귀, 이어폰을 꽂고 뺄 때, 메모리 확인
 - [ ] 내장 피아노를 귀로 듣고 음색·세기·길이 조정
 - [ ] **가장 먼저:** 마스터 키보드를 Mac에 연결해 내장 피아노로 첫 레슨 세 개를 쳐 보기 (지금까지는 키보드 없이 확인). 결과의 "평균 ○ms"를 적어 `lagHint`의 60을 정하고, 앱을 먼저 켜고 키보드를 나중에 꽂아도 잡히는지 본다

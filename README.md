@@ -29,10 +29,11 @@ npm run build
 `cargo-xwin`, Homebrew의 `llvm`·`lld`·`nsis`, `rustup target add x86_64-pc-windows-msvc`가 필요하다.
 
 ```sh
-LC_ALL=en_US.UTF-8 PATH=/opt/homebrew/opt/llvm/bin:$PATH npm run build -- --runner cargo-xwin --target x86_64-pc-windows-msvc --bundles nsis
+RUSTFLAGS="--remap-path-prefix=$HOME=~" LC_ALL=en_US.UTF-8 PATH=/opt/homebrew/opt/llvm/bin:$PATH npm run build -- --runner cargo-xwin --target x86_64-pc-windows-msvc --bundles nsis
 ```
 
 - 설치 파일은 `src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis`에 생긴다.
+- `RUSTFLAGS`가 없으면 이 Mac의 사용자 이름이 든 경로가 앱 안에 남는다. 공개할 파일은 꼭 넣는다.
 - `LC_ALL`이 없으면 앱 이름의 한글 때문에 `makensis`가 `std::bad_alloc`으로 죽는다.
 - Mac에서는 실행해 볼 수 없으니 Windows PC에서 확인한다.
 
