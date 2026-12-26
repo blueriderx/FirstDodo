@@ -39,10 +39,10 @@ RUSTFLAGS="--remap-path-prefix=$HOME=~" LC_ALL=en_US.UTF-8 PATH=/opt/homebrew/op
 
 ### 공개할 Mac 앱 만들기
 
-키체인에 Developer ID 인증서가 있는 Mac에서 만든다. 공증은 하지 않아 처음 열 때 시스템 설정에서 허용해야 한다.
+회사 인증서(Developer ID)는 쓰지 않는다. 임시 서명(`-`)이라 처음 열 때 시스템 설정에서 허용해야 한다. 서명을 아예 빼면 내려받은 앱이 손상됐다고 나온다.
 
 ```sh
-APPLE_SIGNING_IDENTITY="Developer ID Application" RUSTFLAGS="--remap-path-prefix=$HOME=~" npx tauri build --bundles app
+APPLE_SIGNING_IDENTITY="-" RUSTFLAGS="--remap-path-prefix=$HOME=~" npx tauri build --bundles app
 ditto -ck --keepParent "src-tauri/target/release/bundle/macos/도도 (FirstDodo).app" FirstDodo-mac.zip
 ```
 
