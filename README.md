@@ -115,4 +115,8 @@ ASIO는 Steinberg의 SDK를 쓰지 않고 필요한 함수만 직접 선언했�
 
 ## 후원
 
-[Buy me a coffee](https://buymeacoffee.com/blueriderxm)
+| 카카오페이 | 토스 |
+| --- | --- |
+| <img src="public/kakao.jpg" width="180" alt="카카오페이 후원 QR 코드"> | <img src="public/toss.jpg" width="180" alt="토스 후원 QR 코드"> |
+
+휴대폰에서는 [카카오페이 링크](https://qr.kakaopay.com/2810060111426499510029069c402730)를 누르세요.
