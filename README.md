@@ -112,3 +112,7 @@ macOS에서 debug 빌드는 환경 변수 `DODO_VST3_DIR`의 폴더도 찾는다
 - `VST_PLUGIN=<경로> cargo test --lib -- --ignored --nocapture offline` 플러그인만 따로 확인
 
 ASIO는 Steinberg의 SDK를 쓰지 않고 필요한 함수만 직접 선언했다. 앱을 배포하려면 ASIO·VST 이름과 로고 사용 조건을 먼저 확인한다.
+
+## 후원
+
+[Buy me a coffee](https://buymeacoffee.com/blueriderxm)
